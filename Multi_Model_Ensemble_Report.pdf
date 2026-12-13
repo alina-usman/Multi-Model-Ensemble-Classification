@@ -1,0 +1,114 @@
+MULTI-MODEL ENSEMBLE FOR NOISY DATA CLASSIFICATION
+Course: Machine Learning
+Roll Number: 24F-AI-146
+Dataset: Bank Marketing
+1. INTRODUCTION
+This project uses machine learning models to predict whether a customer will subscribe to a term deposit. It includes data preprocessing, model training, ensemble learning and performance evaluation.
+2. OBJECTIVES
+Preprocess the dataset.
+Handle missing values and outliers.
+Apply feature scaling.
+Train three classification models.
+Apply ensemble learning.
+Compare model performance.
+3. DATASET DESCRIPTION
+The Bank Marketing dataset contains 45,211 records and 17 columns. It includes customer information such as age, job, marital status, education, balance, loans and previous marketing campaign details.
+The target variable is y, which indicates whether a customer subscribed to a term deposit.
+Yes: 5,289 customers (11.7%). No: 39,922 customers (88.3%). The dataset is imbalanced because most customers did not subscribe.
+4. DATA PREPROCESSING
+Missing Values Analysis: Checked all columns. No actual missing values were found.
+Duplicate Removal: Checked and removed duplicate records. No duplicates were found.
+Outlier Detection: Used boxplots to identify potential outliers in numerical features.
+Outlier Handling: Applied a custom IQR transformer to cap extreme values.
+Feature Selection: Removed the duration column from the input features.
+Categorical Encoding: Applied One-Hot Encoding to convert categorical variables into numerical form.
+Feature Scaling: Used RobustScaler to scale numerical features.
+Imputation: Applied median imputation for numerical features and most-frequent imputation for categorical features.
+Feature Selection: Used VarianceThreshold and SelectPercentile to remove constant and less relevant features.
+5. TRAIN-TEST SPLIT
+The dataset was divided into training and testing sets using an 80:20 ratio.
+Training records: 36,168
+Testing records: 9,043
+Random state: 42
+Stratified splitting was used to maintain the target class distribution.
+6. MACHINE LEARNING MODELS
+Decision Tree: A Decision Tree classifier was used to classify customers based on feature-based decision rules. Maximum depth and minimum leaf samples were configured to control model complexity.
+Naive Bayes: Gaussian Naive Bayes was used as a probabilistic classification algorithm to predict customer subscription.
+Support Vector Machine (SVM): LinearSVC was implemented to classify customers by finding a suitable decision boundary. Class balancing was applied to address the imbalanced target variable.
+Bagging Ensemble: Bagging was implemented using multiple Decision Tree estimators. It combines predictions from multiple trees to improve model stability and reduce variance.
+7. CROSS-VALIDATION RESULTS
+Five-fold Stratified Cross-Validation was applied to evaluate the models using Accuracy, Precision, Recall and F1-score.
+Model
+Accuracy
+Precision
+Recall
+F1-Score
+Decision Tree
+75.40%
+26.17%
+60.13%
+36.40%
+Naive Bayes
+85.20%
+38.21%
+42.97%
+40.43%
+SVM
+75.83%
+27.06%
+62.80%
+37.81%
+Bagging Ensemble
+78.45%
+29.69%
+60.46%
+39.73%
+
+
+Naive Bayes achieved the highest cross-validation accuracy of 85.20% and the highest F1-score of 40.43%.
+8. TESTING RESULTS
+After training, all four models were evaluated using the testing dataset.
+Model
+Accuracy
+Precision
+Recall
+F1-Score
+Decision Tree
+71.33%
+23.43%
+63.99%
+34.30%
+Naive Bayes
+85.54%
+39.51%
+44.52%
+41.87%
+SVM
+75.00%
+26.84%
+65.88%
+38.14%
+Bagging Ensemble
+76.82%
+27.90%
+61.91%
+38.46%
+
+
+Naive Bayes achieved the highest testing accuracy of 85.54% and the highest F1-score of 41.87%.
+9. MODEL EVALUATION
+The models were further evaluated using:
+Accuracy
+Precision
+Recall
+F1-score
+Classification Reports
+Confusion Matrices
+Confusion matrices were generated to compare actual and predicted customer subscription classes.
+Since the dataset is imbalanced, Precision, Recall and F1-score are important for understanding how effectively the models identify customers who subscribe.
+10. RESULTS AND DISCUSSION
+Based on the testing results, Naive Bayes performed best overall, achieving 85.54% accuracy and a 41.87% F1-score.
+SVM achieved the highest recall of 65.88%, meaning it identified a larger proportion of customers who subscribed compared with the other models.
+The Bagging Ensemble achieved 76.82% accuracy and a 38.46% F1-score. Although it did not outperform Naive Bayes, it provided an additional ensemble-learning approach for comparison.
+11. CONCLUSION
+In this project, three classification algorithms and a Bagging Ensemble model were implemented and evaluated. Naive Bayes achieved the best overall performance with 85.54% testing accuracy and a 41.87% F1-score. The project demonstrated the importance of data preprocessing, feature selection, scaling, cross-validation and ensemble learning.
